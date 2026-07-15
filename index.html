@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RBAC System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <div class="brand-logo" id="brandLogo">RBAC</div>
+
+    <!-- Login Page -->
+    <div class="login-page-body" id="loginPage">
+        <div class="login-container">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Username" required><br>
+                <input type="password" id="password" placeholder="Password" required><br>
+                <button type="submit">Login</button>
+            </form>
+            <p class="error-msg" id="errorMsg"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Page, hidden until login is successful -->
+    <div class="dashboard-container" id="dashboardPage">
+
+        <div class="dashboard-header">
+            <h2>Login Successful!</h2>
+            <a href="#" class="logout-btn" id="logoutBtn">Logout</a>
+        </div>
+
+        <p class="welcome-text">
+            Welcome <b id="fullNameText"></b>. Your Role is: <span class="role-badge" id="roleBadge"></span>
+        </p>
+
+        <div class="rbac-data">
+            <div class="info-card" id="adminCard">
+                <h3><i class="fa-solid fa-key"></i> Secret API Keys</h3>
+                <p>Stripe Live Key: <b>sk_live_51Nx...z89j</b></p>
+                <p>AWS Access Key: <b>AKIAIOSFODNN7EXAMPLE</b></p>
+            </div>
+
+            <div class="info-card" id="meetingCard">
+                <h3><i class="fa-solid fa-calendar"></i> Upcoming Meeting</h3>
+                <p>There is a critical management meeting scheduled for this coming Wednesday at 3:00 PM.</p>
+            </div>
+
+            <div class="info-card" id="picnicCard">
+                <h3><i class="fa-solid fa-house"></i> Company Picnic Plan</h3>
+                <p>Admin is taking everyone (Managers and Employees) out for a secret upcoming picnic in May!</p>
+            </div>
+        </div>
+
+        <!-- Access Logs Section -->
+        <div class="access-logs-section" id="accessLogsSection">
+            <h3>Access Logs (Login / Logout History)</h3>
+            <table class="logs-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="logsTableBody">
+                    <!-- JS there will be rows and columns -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

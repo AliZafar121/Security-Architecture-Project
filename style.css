@@ -1,0 +1,227 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4b5320, #74883b);
+    min-height: 100vh;
+}
+
+/* ---------- Login Page ---------- */
+
+.brand-logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.login-page-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container {
+    background-color: #ffffff;
+    padding: 50px 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    width: 280px;
+}
+
+.login-container h2 {
+    margin-bottom: 25px;
+    color: #3d4a1a;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+    outline: none;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border: 2px solid #6b8e23;
+}
+
+button {
+    width: 100%;
+    padding: 11px;
+    background: linear-gradient(135deg, #6b8e23, #4b5320);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #556b2f, #3d4a1a);
+}
+
+.error-msg {
+    color: #a63f3f;
+    font-size: 14px;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+/* ---------- Dashboard Page ---------- */
+
+/* Dashboard Dashboard will be hidden unless JS make it visible*/
+.dashboard-container {
+    display: none;
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: #ffffff;
+    padding: 35px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.dashboard-container.visible {
+    display: block;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #6b8e23;
+    padding-bottom: 15px;
+}
+
+.dashboard-header h2 {
+    color: #3d4a1a;
+    margin: 0;
+}
+
+.logout-btn {
+    background-color: #6b8e23;
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+    background-color: #4b5320;
+}
+
+.welcome-text {
+    font-size: 16px;
+    color: #333333;
+    margin: 18px 0 25px 0;
+}
+
+.role-badge {
+    /* background-color: #6b8e23; */
+    color: #a40303;
+    padding: 0px 5px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.rbac-data {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* every card will be hidden, JS will show us according to their roles */
+.info-card {
+    display: none;
+    background-color: #f4f6ef;
+    /* border-left: 5px solid #6b8e23; */
+    padding: 15px 20px;
+    border-radius: 6px;
+}
+
+.info-card.visible {
+    display: block;
+}
+
+.info-card h3 {
+    margin-top: 0;
+    color: #4b5320;
+}
+
+.info-card p {
+    margin: 6px 0;
+    color: #333333;
+}
+
+/* ---------- Access Logs Table ---------- */
+
+.access-logs-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #dddddd;
+}
+
+.access-logs-section h3 {
+    color: #3d4a1a;
+    margin-bottom: 15px;
+}
+
+.logs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.logs-table th, .logs-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 14px;
+}
+
+.logs-table th {
+    background-color: #f4f6ef;
+    color: #4b5320;
+}
+
+.log-action-login {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.log-action-logout {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+/* ---------- Small Screens ---------- */
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .logs-table {
+        font-size: 12px;
+    }
+}
